@@ -1,0 +1,52 @@
+name: Security checks
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  source-security-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download source archive
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            --header "Authorization: Bearer ${GITHUB_TOKEN}" \
+            --header "Accept: application/vnd.github+json" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --output "${RUNNER_TEMP}/source.tar.gz" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/tarball/${GITHUB_SHA}"
+          tar -xzf "${RUNNER_TEMP}/source.tar.gz" --strip-components=1
+          rm "${RUNNER_TEMP}/source.tar.gz"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Run security scanner fixtures and repository scan
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_security_scan.py'
+          python3 scripts/security_scan.py
+      - name: Validate environment profile separation
+        run: |
+          python3 -m unittest discover -s scripts -p 'test_environment_profiles.py'
+          python3 scripts/validate_environment_profiles.py
+      - name: Test backend services
+        run: |
+          (cd authservice && ./mvnw --batch-mode test)
+          (cd gateway && ./mvnw --batch-mode test)
+          (cd orderservice && ./mvnw --batch-mode test)
+      - uses: android-actions/setup-android@v3
+      - name: Test Android and assemble secured Release
+        run: |
+          cd ordermtls
+          ./gradlew --no-configuration-cache \
+            -PSPKI_PIN_ACTIVE=sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
+            -PUAT_SPKI_PIN_ACTIVE=sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA= \
+            :app:testDebugUnitTest :app:compileUatSources \
+            :app:assembleDebug :app:assembleUat :app:assembleRelease
