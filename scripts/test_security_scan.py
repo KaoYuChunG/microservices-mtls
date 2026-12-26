@@ -1,9 +1,16 @@
 import unittest
 
-from security_scan import scan_text
+from security_scan import is_local_env_file, scan_text
 
 
 class SecurityScanTests(unittest.TestCase):
+    def test_allows_environment_template_files_but_not_local_env_files(self) -> None:
+        self.assertFalse(is_local_env_file(".env.example"))
+        self.assertFalse(is_local_env_file(".env.uat.example"))
+        self.assertFalse(is_local_env_file(".env.prod.example"))
+        self.assertTrue(is_local_env_file(".env"))
+        self.assertTrue(is_local_env_file(".env.uat"))
+
     def assert_rule_detected_without_secret_output(self, rule: str, source: str) -> None:
         findings = scan_text("fixture.conf", source)
         self.assertIn(rule, findings)

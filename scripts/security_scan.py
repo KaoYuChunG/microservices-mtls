@@ -42,6 +42,10 @@ def scan_text(path: str, content: str) -> list[str]:
     return sorted(set(findings))
 
 
+def is_local_env_file(name: str) -> bool:
+    return name == ".env" or (name.startswith(".env.") and not name.endswith(".example"))
+
+
 def tracked_paths() -> tuple[list[Path], bool]:
     result = subprocess.run(
         ["git", "ls-files", "-z"],
@@ -83,9 +87,7 @@ def scan_repository() -> tuple[list[tuple[str, str]], int]:
     if is_git_checkout:
         for path in paths:
             normalized = path.as_posix().lower()
-            if path.name == ".env" or (
-                path.name.startswith(".env.") and path.name != ".env.example"
-            ):
+            if is_local_env_file(path.name):
                 findings.append((path.as_posix(), "tracked-local-env"))
             if ".secrets/" in normalized or path.suffix.lower() in PRIVATE_FILE_SUFFIXES:
                 findings.append((path.as_posix(), "tracked-private-material"))
