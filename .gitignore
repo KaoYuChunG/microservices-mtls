@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+!.env.uat.example
+!.env.prod.example
+**/.secrets/
+**/*.p12
+**/*.pfx
+**/*.pem
+**/*.key
+**/*.crt
+**/*.csr
+**/*.srl
