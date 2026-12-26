@@ -50,6 +50,7 @@ jobs:
           export AUTH_PASSWORD="$(openssl rand -hex 24)"
           export REVOCATION_DB_ADMIN_PASSWORD="$(openssl rand -hex 24)"
           export REVOCATION_DB_PASSWORD="$(openssl rand -hex 24)"
+          export AUTH_JWT_EXPIRATION_SECONDS="900"
           export GATEWAY_CLIENT_SAN_URIS="spiffe://local/gateway"
           export GATEWAY_INBOUND_CLIENT_SAN_URIS="spiffe://local/android-test-client"
           printf '%s\n' \
@@ -57,6 +58,7 @@ jobs:
             "AUTH_PASSWORD=$AUTH_PASSWORD" \
             "REVOCATION_DB_ADMIN_PASSWORD=$REVOCATION_DB_ADMIN_PASSWORD" \
             "REVOCATION_DB_PASSWORD=$REVOCATION_DB_PASSWORD" \
+            "AUTH_JWT_EXPIRATION_SECONDS=$AUTH_JWT_EXPIRATION_SECONDS" \
             "GATEWAY_CLIENT_SAN_URIS=$GATEWAY_CLIENT_SAN_URIS" \
             "GATEWAY_INBOUND_CLIENT_SAN_URIS=$GATEWAY_INBOUND_CLIENT_SAN_URIS" \
             > .env
