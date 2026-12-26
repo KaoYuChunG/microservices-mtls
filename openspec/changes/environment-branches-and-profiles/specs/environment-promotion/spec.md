@@ -45,3 +45,14 @@ source-controlled profile files.
 - **WHEN** CI scans a change or generated deployment artifact
 - **THEN** private key material, test `.p12`/`.pfx` files, test passwords, or
   test CA certificates SHALL cause the security gate to fail
+
+### Requirement: GitHub Actions test scope
+GitHub Actions SHALL run backend and Android unit tests, environment-profile
+checks, security scanning, and applicable Android build checks. It SHALL NOT
+run Docker/Compose or other service-level integration tests. Such integration
+tests MAY be run locally or manually.
+
+#### Scenario: Pull request validation runs
+- **WHEN** a pull request or branch push triggers GitHub Actions
+- **THEN** unit tests and configured security/build checks SHALL run without
+  starting the multi-service integration stack

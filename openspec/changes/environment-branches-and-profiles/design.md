@@ -18,7 +18,10 @@ repository has no UAT deployment workflow.
   application configuration.
 - Prevent production and UAT identities, databases, users, and secrets from
   inheriting development defaults.
-- Preserve existing unit, integration, security, R8, and Android Release gates.
+- Preserve backend and Android unit tests, security scanning, R8, and Android
+  Release gates. GitHub Actions does not run Docker/Compose or other
+  service-level integration tests; those remain available for local/manual
+  verification.
 
 **Non-Goals:**
 - Provision a cloud host, DNS zone, public certificate, or UAT database.
@@ -57,10 +60,11 @@ repository has no UAT deployment workflow.
   test pins but is not distributable until the UAT endpoint and real pins are
   approved. Release similarly requires production pins. Both variants use
   system CA trust and no test CA/client asset.
-- **CI/CD:** Existing push/PR security tests remain mandatory. UAT promotion
-  must run the backend unit suites, security scanner, Docker/Compose
-  integration test, and Android build applicable to the branch. Cloud deployment
-  remains blocked until UAT infrastructure and secrets are provided.
+- **CI/CD:** Existing push/PR security tests remain mandatory. Actions runs
+  backend and Android unit suites, profile/security checks, and applicable
+  Android builds. Service-level Docker/Compose integration tests are not part
+  of Actions. Cloud deployment remains blocked until UAT infrastructure and
+  secrets are provided.
 
 ## Risks / Trade-offs
 

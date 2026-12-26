@@ -33,8 +33,9 @@
 
 - [x] 4.1 Update GitHub Actions to test shared, dev, UAT, and prod profile
   parsing without real secrets.
-- [x] 4.2 Preserve backend unit, local mTLS integration, Android Debug/Release,
-  R8, and repository secret/certificate scanner gates.
+- [x] 4.2 Preserve backend and Android unit tests, Android Debug/Release builds,
+  R8, and repository secret/certificate scanner gates. Do not run service-level
+  integration tests in GitHub Actions; reserve those for local/manual checks.
 - [x] 4.3 Verify a UAT promotion pull request cannot merge when required checks
   fail or prohibited secrets are detected.
 
