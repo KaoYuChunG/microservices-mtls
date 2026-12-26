@@ -37,9 +37,7 @@ files.
   identities and SHALL reject test CA or development SAN configuration
 
 ### Requirement: Secret and certificate isolation
-Private keys, PKCS12 files, JWT signing keys, certificate passwords, database
-passwords, and login passwords SHALL NOT be committed to Git or embedded in
-source-controlled profile files.
+Private keys, PKCS12 files, JWT signing keys, certificate passwords, database passwords, and login passwords SHALL NOT be committed to Git or embedded in source-controlled profile files.
 
 #### Scenario: Repository scan finds prohibited material
 - **WHEN** CI scans a change or generated deployment artifact
